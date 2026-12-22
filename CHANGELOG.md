@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.01
+
+- The log fits the four scrolls of a tier and everything they give without scrolling.
+- Your Comprehension under the button is easier to read: it is light with a shadow instead of grey.
+- Counts of one read properly, such as "1 azul" instead of "1 azules" in Spanish.
+
 ## 1.00
 
 First public release.
