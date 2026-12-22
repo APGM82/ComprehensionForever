@@ -447,7 +447,7 @@ print("-- nada que leer todavía")
 state.bags = { ["0:9"] = DOST }
 ui.Fire("BAG_UPDATE_DELAYED")
 expect("sin orden", ui.Order(), "")
-expect("dice cuánto falta", ui.Name(), "1 need Comprehension 175")
+expect("dice cuánto falta", ui.Name(), "1 needs Comprehension 175")
 state.bags = {}
 ui.Fire("BAG_UPDATE_DELAYED")
 expect("bolsas sin pergaminos", ui.Name(), "no scrolls to decipher")
@@ -708,9 +708,9 @@ local function Spot()
     local p = log.points[1]
     if #log.points ~= 1 or p[1] ~= "BOTTOMLEFT" then return "otro sitio" end
     local function Hits(r)
-        return p[4] < r[2] and p[4] + 420 > r[1] and p[5] < r[4] and p[5] + 462 > r[3]
+        return p[4] < r[2] and p[4] + 420 > r[1] and p[5] < r[4] and p[5] + 498 > r[3]
     end
-    local on = p[4] >= 0 and p[4] + 420 <= UIParent.width and p[5] >= 0 and p[5] + 462 <= UIParent.height
+    local on = p[4] >= 0 and p[4] + 420 <= UIParent.width and p[5] >= 0 and p[5] + 498 <= UIParent.height
     return (on and "dentro" or "fuera")
         .. ((ui.options:IsShown() and Hits(OPTIONS)) and ", tapa las opciones" or "")
         .. ((ui.button.rect and Hits({ 1036, 1220, 378, 462 })) and ", tapa el botón" or "")
@@ -770,7 +770,7 @@ state.sheep = false
 RunTimers()
 ui.Slash("log")
 log = ComprehensionForeverRegistro
-expect("resumen traducido, con coma", log.summary[2].text, "2 descifrados · 1 salieron mal (33%) · 0 azules (0%)")
+expect("resumen traducido, con coma", log.summary[2].text, "2 descifrados · 1 salió mal (33%) · 0 azules (0%)")
 local names = {}
 for _, f in ipairs(frames) do
     for _, fs in ipairs(f.strings) do names[fs.text or ""] = true end
@@ -779,6 +779,29 @@ expect("nombre corto en el botón y la ventana", names["Registro"], true)
 expect("y el largo ya no está", names["Registro de pergaminos"], nil)
 log.tabs[15].scripts.OnClick(log.tabs[15])
 expect("pestaña traducida", log.summary[1].text:match("^[^·]+"), "Pergaminos que piden Comprensión 15 ")
+
+print("-- una sola cosa, en singular")
+ui = Login({ registro = { version = 2, desde = 1, calidad = {}, lineas = { "1797686000,211784,25,20,277490:1" } } },
+    { locale = "esES", skill = 20, skillName = "Comprensión", bags = { ["0:2"] = WUBBA, ["0:9"] = UPDOG } })
+ui.Slash("log")
+expect("resumen", ComprehensionForeverRegistro.summary[2].text, "1 descifrado · 0 salieron mal (0%) · 1 azul (100%)")
+ComprehensionForeverRegistro.tabs.rare.scripts.OnClick(ComprehensionForeverRegistro.tabs.rare)
+expect("azules", ComprehensionForeverRegistro.summary[2].text, "1 azul en 1 pergaminos descifrados: 1 de cada 1")
+ui.button.scripts.OnEnter(ui.button)
+expect("ventanita", Has(GameTooltip.lines, "Hoy: 1 descifrado, 1 azul"), true)
+ui.Slash("options")
+expect("opciones", ui.options.strings[#ui.options.strings].text, "1 para descifrar ya  ·  1 espera a 50")
+
+print("-- cabe entera: cuatro pergaminos y las diez cosas que dan")
+local full = {}
+for i, item in ipairs({ 213550, 217495, 277483, 277484, 277485, 277486, 277487, 277488, 277489, 277490 }) do
+    full[i] = ("1797686000,%d,25,20,%d:1"):format(({ 211784, 211853, 211854, 211855 })[i % 4 + 1], item)
+end
+ui = Login({ registro = { version = 2, desde = 1, calidad = {}, lineas = full } }, { skill = 20, bags = Copy(BAGS) })
+ui.Slash("log")
+local shownRows = 0
+for _, r in ipairs(ComprehensionForeverRegistro.rows) do if r.shown then shownRows = shownRows + 1 end end
+expect("dos cabeceras y catorce filas", shownRows, 16)
 
 print("-- la alarma de los azules")
 local function Horns()

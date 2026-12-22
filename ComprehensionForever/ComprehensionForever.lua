@@ -42,6 +42,11 @@ for key, value in pairs(ns.L[(GetLocale and GetLocale()) or "enUS"] or {}) do
     L[key] = value
 end
 
+-- frase con una cantidad delante; con 1, la que lleve "#1" en Locales.lua si la hay
+local function Count(key, count, ...)
+    return string.format(count == 1 and rawget(L, key .. "#1") or L[key], count, ...)
+end
+
 local S = ns.style
 
 -- traducir antes de formatear, que el orden cambia según el idioma
@@ -421,7 +426,7 @@ function Refresh()
         if not spellName then
             nameText:SetText("|cffff5555" .. L["no spell"] .. "|r")
         elseif waiting > 0 then
-            nameText:SetText(string.format(L["%d need %s %d"], waiting, SkillName(), nextNeed))
+            nameText:SetText(Count("%d need %s %d", waiting, SkillName(), nextNeed))
         else
             nameText:SetText(L["no scrolls to decipher"])
         end
@@ -731,7 +736,7 @@ function RefreshOptions()
     local _, readable, waiting, nextNeed = FindNext()
     local text = string.format(L["%d to decipher now"], readable)
     if waiting > 0 then
-        text = text .. "  ·  " .. string.format(L["%d waiting for %d"], waiting, nextNeed)
+        text = text .. "  ·  " .. Count("%d waiting for %d", waiting, nextNeed)
     end
     options.status:SetText(text)
 end
@@ -789,7 +794,10 @@ local function Build()
 
     skillText = button:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
     skillText:SetPoint("TOP", nameText, "BOTTOM", 0, -2)
-    skillText:SetTextColor(unpack(S.colors.dim))
+    -- va sobre el juego, sin fondo: claro y con sombra, que el gris se pierde contra el cielo
+    skillText:SetTextColor(unpack(S.colors.text))
+    skillText:SetShadowColor(0, 0, 0, 1)
+    skillText:SetShadowOffset(1, -1)
 
     button:SetScript("OnEnter", function(self)
         local gold, text, dim = S.colors.gold, S.colors.text, S.colors.dim
@@ -819,7 +827,7 @@ local function Build()
         end
         if ns.LogToday then
             local opened, rare = ns.LogToday()
-            GameTooltip:AddLine(string.format(L["Today: %d deciphered, %d rare"], opened, rare),
+            GameTooltip:AddLine(string.format(L["Today: %s, %s"], Count("%d deciphered", opened), Count("%d rare", rare)),
                 text[1], text[2], text[3])
         end
         GameTooltip:AddLine(" ")
@@ -865,6 +873,7 @@ end
 -- así que aquí todo lo suyo se usa con "si existe".
 
 ns.T = L
+ns.Count = Count
 ns.Say = Say
 ns.SkillName = SkillName
 ns.SkillRank = function() return skillRank end

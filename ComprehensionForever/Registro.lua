@@ -15,7 +15,7 @@
 
 local _, ns = ...
 
-local S, L = ns.style, ns.T
+local S, L, Count = ns.style, ns.T, ns.Count
 local SPELL = ns.COMPREHEND_SPELL
 local SCROLLS = ns.scrolls
 local RARE = 3                  -- calidad azul (raro); morado y naranja también cuentan
@@ -26,8 +26,9 @@ local SETTLE = 1                -- gastado el pergamino, lo que se espera por si
 local NEAR = 2                  -- botín a más de esto de cuando se gastó: es de otra cosa
 local VERSION = 2               -- de los datos guardados
 local TRACE_LINES = 60
-local ROW_HEIGHT, MAX_ROWS = 18, 14
-local WIDTH, HEIGHT, GAP = 420, 462, 8   -- la ventana, y lo que se separa de lo demás
+local ROW_HEIGHT = 18
+local MAX_ROWS = 16             -- caben los cuatro pergaminos de un rango y todo lo que dan, sin rueda
+local WIDTH, HEIGHT, GAP = 420, 498, 8   -- la ventana, y lo que se separa de lo demás
 
 -- los rangos de Comprensión que piden los pergaminos, de menor a mayor
 local TIERS = {}
@@ -663,7 +664,7 @@ local function Content()
 
     if view == "rare" then
         lines[1] = L["Rare items"] .. " · " .. PeriodText()
-        lines[2] = string.format(L["%d rare in %d scrolls deciphered: 1 in %s"], #st.rares, st.opened,
+        lines[2] = Count("%d rare in %d scrolls deciphered: 1 in %s", #st.rares, st.opened,
             OneIn(#st.rares, st.opened))
         lines[3] = L["% = out of every 100 scrolls deciphered"]
 
@@ -690,9 +691,9 @@ local function Content()
 
     lines[1] = tier and string.format(L["Scrolls that need %s %d"], ns.SkillName(), tier) or L["Every scroll"]
     lines[1] = lines[1] .. " · " .. PeriodText()
-    lines[2] = string.format(L["%d deciphered"], st.opened)
-        .. " · " .. string.format(L["%d backfired (%s)"], st.backfires, Percent(st.backfires, tried))
-        .. " · " .. string.format(L["%d rare (%s)"], #st.rares, Percent(#st.rares, st.opened))
+    lines[2] = Count("%d deciphered", st.opened)
+        .. " · " .. Count("%d backfired (%s)", st.backfires, Percent(st.backfires, tried))
+        .. " · " .. Count("%d rare (%s)", #st.rares, Percent(#st.rares, st.opened))
     lines[3] = L["% = out of every 100 scrolls deciphered"]
 
     local scrolls = {}

@@ -6,6 +6,12 @@ local _, ns = ...
 
 ns.L = {}
 
+-- Una clave terminada en "#1" es la misma frase cuando la cantidad es 1. Solo hace falta
+-- donde cambia algo más que el número.
+ns.L.enUS = {
+    ["%d need %s %d#1"] = "%d needs %s %d",
+}
+
 ns.L.esES = {
     ["yes"] = "sí",
     ["no"] = "no",
@@ -14,6 +20,7 @@ ns.L.esES = {
     ["no spell"] = "sin hechizo",
     ["no scrolls to decipher"] = "ningún pergamino que descifrar",
     ["%d need %s %d"] = "%d piden %s %d",
+    ["%d need %s %d#1"] = "%d pide %s %d",
     ["Requires %s (%d)"] = "Requiere %s (%d)",
     ["Options"] = "Opciones",
 
@@ -54,6 +61,7 @@ ns.L.esES = {
     ["Skill not found on this character."] = "Este personaje no tiene la habilidad.",
     ["%d to decipher now"] = "%d para descifrar ya",
     ["%d waiting for %d"] = "%d esperan a %d",
+    ["%d waiting for %d#1"] = "%d espera a %d",
 
     ["Gamepad mode (macro)"] = "Modo mando (macro)",
     ["Create macro"] = "Crear macro",
@@ -114,10 +122,14 @@ ns.L.esES = {
     ["Every scroll"] = "Todos los pergaminos",
     ["Scrolls that need %s %d"] = "Pergaminos que piden %s %d",
     ["%d deciphered"] = "%d descifrados",
+    ["%d deciphered#1"] = "%d descifrado",
     ["%d backfired (%s)"] = "%d salieron mal (%s)",
+    ["%d backfired (%s)#1"] = "%d salió mal (%s)",
     ["%d rare (%s)"] = "%d azules (%s)",
+    ["%d rare (%s)#1"] = "%d azul (%s)",
     ["% = out of every 100 scrolls deciphered"] = "% = de cada 100 pergaminos descifrados",
     ["%d rare in %d scrolls deciphered: 1 in %s"] = "%d azules en %d pergaminos descifrados: 1 de cada %s",
+    ["%d rare in %d scrolls deciphered: 1 in %s#1"] = "%d azul en %d pergaminos descifrados: 1 de cada %s",
     ["Scrolls"] = "Pergaminos",
     ["What they gave"] = "Lo que han dado",
     ["By item"] = "Por objeto",
@@ -133,7 +145,9 @@ ns.L.esES = {
     ["Sure? Click again"] = "¿Seguro? Pulsa otra vez",
     ["log cleared."] = "registro borrado.",
     ["rare! %s from %s"] = "¡azul! %s de %s",
-    ["Today: %d deciphered, %d rare"] = "Hoy: %d descifrados, %d azules",
+    ["Today: %s, %s"] = "Hoy: %s, %s",
+    ["%d rare"] = "%d azules",
+    ["%d rare#1"] = "%d azul",
     ["/comp log: what each scroll gave you."] = "/comp log: lo que te ha dado cada pergamino.",
     ["the log arrives after restarting the game: a /reload is not enough this time."] =
         "el registro llega al reiniciar el juego: esta vez no basta con /reload.",
