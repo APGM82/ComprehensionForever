@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.03
+
+- A minimap button: left click shows or hides the button, right click opens the options, and dragging moves it around the minimap.
+- It only turns up on characters who know Comprehend Scroll. The options or `/comp minimap` switch it off, remembered per character.
+
 ## 1.02
 
 - Now also in German, French, Italian, Portuguese, Russian, Korean, and Simplified and Traditional Chinese.
