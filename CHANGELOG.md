@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.02
+
+- Now also in German, French, Italian, Portuguese, Russian, Korean, and Simplified and Traditional Chinese.
+- Portuguese is written as in Portugal.
+
 ## 1.01
 
 - The log fits the four scrolls of a tier and everything they give without scrolling.

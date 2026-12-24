@@ -1,6 +1,6 @@
 ## Interface: 16001
 ## Title: |cff69ccf0Comprehension Forever|r
-## Version: 1.01
+## Version: 1.02
 ## SavedVariablesPerCharacter: ComprehensionForeverDB
 ## IconTexture: Interface\Icons\INV_Scroll_03
 
