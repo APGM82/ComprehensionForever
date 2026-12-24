@@ -99,6 +99,17 @@ ns.L.esES = {
     ["  |cffffd100/comp log|r - what each scroll gave you, by tier"] =
         "  |cffffd100/comp log|r - lo que te ha dado cada pergamino, por rango",
 
+    -- minimapa
+    ["Minimap button"] = "Botón en el minimapa",
+    ["Click: show or hide the button"] = "Clic: mostrar u ocultar el botón",
+    ["Right click: options"] = "Clic derecho: opciones",
+    ["Drag: move it around the minimap"] = "Arrastrar: moverlo por el minimapa",
+    ["minimap button shown."] = "botón del minimapa visible.",
+    ["minimap button hidden. |cffffd100/comp minimap|r brings it back."] =
+        "botón del minimapa oculto. |cffffd100/comp minimap|r para volver.",
+    ["  |cffffd100/comp minimap|r - show or hide the minimap button"] =
+        "  |cffffd100/comp minimap|r - muestra u oculta el botón del minimapa",
+
     -- alarma
     ["Alarm on a rare one"] = "Alarma con los azules",
     ["Try it"] = "Probar",
@@ -244,6 +255,17 @@ ns.L.deDE = {
     ["  |cffffd100/comp log|r - what each scroll gave you, by tier"] =
         "  |cffffd100/comp log|r - was dir jede Schriftrolle gebracht hat, nach Rang",
 
+    -- minimapa
+    ["Minimap button"] = "Minimap-Schaltfläche",
+    ["Click: show or hide the button"] = "Klick: Schaltfläche anzeigen oder verstecken",
+    ["Right click: options"] = "Rechtsklick: Optionen",
+    ["Drag: move it around the minimap"] = "Ziehen: um die Minimap verschieben",
+    ["minimap button shown."] = "Minimap-Schaltfläche sichtbar.",
+    ["minimap button hidden. |cffffd100/comp minimap|r brings it back."] =
+        "Minimap-Schaltfläche versteckt. |cffffd100/comp minimap|r holt sie zurück.",
+    ["  |cffffd100/comp minimap|r - show or hide the minimap button"] =
+        "  |cffffd100/comp minimap|r - Minimap-Schaltfläche anzeigen oder verstecken",
+
     -- alarma
     ["Alarm on a rare one"] = "Alarm bei seltenen",
     ["Try it"] = "Testen",
@@ -379,6 +401,17 @@ ns.L.frFR = {
     ["  |cffffd100/comp status|r - diagnosis"] = "  |cffffd100/comp status|r - diagnostic",
     ["  |cffffd100/comp log|r - what each scroll gave you, by tier"] =
         "  |cffffd100/comp log|r - ce que chaque parchemin vous a donné, par rang",
+
+    -- minimapa
+    ["Minimap button"] = "Bouton de la minicarte",
+    ["Click: show or hide the button"] = "Clic : afficher ou masquer le bouton",
+    ["Right click: options"] = "Clic droit : options",
+    ["Drag: move it around the minimap"] = "Glisser : le déplacer autour de la minicarte",
+    ["minimap button shown."] = "bouton de la minicarte affiché.",
+    ["minimap button hidden. |cffffd100/comp minimap|r brings it back."] =
+        "bouton de la minicarte masqué. |cffffd100/comp minimap|r le fait revenir.",
+    ["  |cffffd100/comp minimap|r - show or hide the minimap button"] =
+        "  |cffffd100/comp minimap|r - affiche ou masque le bouton de la minicarte",
 
     -- alarma
     ["Alarm on a rare one"] = "Alarme pour les rares",
@@ -520,6 +553,17 @@ ns.L.itIT = {
     ["  |cffffd100/comp log|r - what each scroll gave you, by tier"] =
         "  |cffffd100/comp log|r - cosa ti ha dato ogni pergamena, per grado",
 
+    -- minimapa
+    ["Minimap button"] = "Pulsante della minimappa",
+    ["Click: show or hide the button"] = "Clic: mostra o nasconde il pulsante",
+    ["Right click: options"] = "Clic destro: opzioni",
+    ["Drag: move it around the minimap"] = "Trascina: spostalo intorno alla minimappa",
+    ["minimap button shown."] = "pulsante della minimappa visibile.",
+    ["minimap button hidden. |cffffd100/comp minimap|r brings it back."] =
+        "pulsante della minimappa nascosto. |cffffd100/comp minimap|r lo riporta.",
+    ["  |cffffd100/comp minimap|r - show or hide the minimap button"] =
+        "  |cffffd100/comp minimap|r - mostra o nasconde il pulsante della minimappa",
+
     -- alarma
     ["Alarm on a rare one"] = "Allarme per i rari",
     ["Try it"] = "Prova",
@@ -660,6 +704,17 @@ ns.L.ptBR = {
     ["  |cffffd100/comp log|r - what each scroll gave you, by tier"] =
         "  |cffffd100/comp log|r - o que cada pergaminho te deu, por grau",
 
+    -- minimapa
+    ["Minimap button"] = "Botão do minimapa",
+    ["Click: show or hide the button"] = "Clique: mostrar ou ocultar o botão",
+    ["Right click: options"] = "Clique direito: opções",
+    ["Drag: move it around the minimap"] = "Arrastar: movê-lo à volta do minimapa",
+    ["minimap button shown."] = "botão do minimapa visível.",
+    ["minimap button hidden. |cffffd100/comp minimap|r brings it back."] =
+        "botão do minimapa oculto. |cffffd100/comp minimap|r volta a mostrá-lo.",
+    ["  |cffffd100/comp minimap|r - show or hide the minimap button"] =
+        "  |cffffd100/comp minimap|r - mostra ou oculta o botão do minimapa",
+
     -- alarma
     ["Alarm on a rare one"] = "Alarme para os raros",
     ["Try it"] = "Testar",
@@ -798,6 +853,17 @@ ns.L.ruRU = {
     ["  |cffffd100/comp log|r - what each scroll gave you, by tier"] =
         "  |cffffd100/comp log|r - что дал каждый свиток, по рангам",
 
+    -- minimapa
+    ["Minimap button"] = "Кнопка у миникарты",
+    ["Click: show or hide the button"] = "Щелчок: показать или скрыть кнопку",
+    ["Right click: options"] = "Правый щелчок: настройки",
+    ["Drag: move it around the minimap"] = "Перетаскивание: двигать вокруг миникарты",
+    ["minimap button shown."] = "кнопка у миникарты показана.",
+    ["minimap button hidden. |cffffd100/comp minimap|r brings it back."] =
+        "кнопка у миникарты скрыта. |cffffd100/comp minimap|r вернёт её.",
+    ["  |cffffd100/comp minimap|r - show or hide the minimap button"] =
+        "  |cffffd100/comp minimap|r - показать или скрыть кнопку у миникарты",
+
     -- alarma
     ["Alarm on a rare one"] = "Сигнал о редких",
     ["Try it"] = "Проверить",
@@ -926,6 +992,17 @@ ns.L.koKR = {
     ["  |cffffd100/comp status|r - diagnosis"] = "  |cffffd100/comp status|r - 진단",
     ["  |cffffd100/comp log|r - what each scroll gave you, by tier"] = "  |cffffd100/comp log|r - 두루마리에서 나온 것을 등급별로 보기",
 
+    -- minimapa
+    ["Minimap button"] = "미니맵 버튼",
+    ["Click: show or hide the button"] = "클릭: 버튼 표시 또는 숨기기",
+    ["Right click: options"] = "오른쪽 클릭: 설정",
+    ["Drag: move it around the minimap"] = "끌기: 미니맵 둘레로 옮기기",
+    ["minimap button shown."] = "미니맵 버튼을 표시합니다.",
+    ["minimap button hidden. |cffffd100/comp minimap|r brings it back."] =
+        "미니맵 버튼을 숨겼습니다. |cffffd100/comp minimap|r 로 다시 표시합니다.",
+    ["  |cffffd100/comp minimap|r - show or hide the minimap button"] =
+        "  |cffffd100/comp minimap|r - 미니맵 버튼 표시 또는 숨기기",
+
     -- alarma
     ["Alarm on a rare one"] = "희귀 아이템 알림",
     ["Try it"] = "시험",
@@ -1050,6 +1127,16 @@ ns.L.zhCN = {
     ["  |cffffd100/comp status|r - diagnosis"] = "  |cffffd100/comp status|r - 诊断",
     ["  |cffffd100/comp log|r - what each scroll gave you, by tier"] = "  |cffffd100/comp log|r - 按等级查看每张卷轴给了什么",
 
+    -- minimapa
+    ["Minimap button"] = "小地图按钮",
+    ["Click: show or hide the button"] = "点击：显示或隐藏按钮",
+    ["Right click: options"] = "右键点击：选项",
+    ["Drag: move it around the minimap"] = "拖动：沿小地图移动",
+    ["minimap button shown."] = "小地图按钮已显示。",
+    ["minimap button hidden. |cffffd100/comp minimap|r brings it back."] =
+        "小地图按钮已隐藏。输入 |cffffd100/comp minimap|r 可以找回。",
+    ["  |cffffd100/comp minimap|r - show or hide the minimap button"] = "  |cffffd100/comp minimap|r - 显示或隐藏小地图按钮",
+
     -- alarma
     ["Alarm on a rare one"] = "精良物品警报",
     ["Try it"] = "测试",
@@ -1173,6 +1260,16 @@ ns.L.zhTW = {
         "  |cffffd100/comp macro|r - 建立該巨集並放到滑鼠上",
     ["  |cffffd100/comp status|r - diagnosis"] = "  |cffffd100/comp status|r - 診斷",
     ["  |cffffd100/comp log|r - what each scroll gave you, by tier"] = "  |cffffd100/comp log|r - 依等級查看每張卷軸給了什麼",
+
+    -- minimapa
+    ["Minimap button"] = "小地圖按鈕",
+    ["Click: show or hide the button"] = "點擊：顯示或隱藏按鈕",
+    ["Right click: options"] = "右鍵點擊：選項",
+    ["Drag: move it around the minimap"] = "拖曳：沿小地圖移動",
+    ["minimap button shown."] = "小地圖按鈕已顯示。",
+    ["minimap button hidden. |cffffd100/comp minimap|r brings it back."] =
+        "小地圖按鈕已隱藏。輸入 |cffffd100/comp minimap|r 可以找回。",
+    ["  |cffffd100/comp minimap|r - show or hide the minimap button"] = "  |cffffd100/comp minimap|r - 顯示或隱藏小地圖按鈕",
 
     -- alarma
     ["Alarm on a rare one"] = "精良物品警報",

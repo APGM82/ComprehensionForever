@@ -41,6 +41,9 @@ pointed at the next scroll, and rebuilds it after every change to your bags.
   secure button mid-fight, so whatever you ask for then is applied as soon as
   you leave combat.
 - **Movable and lockable.** Right-click drag to move it.
+- **A minimap button.** Left click shows or hides the button, right click opens
+  the options, and dragging moves it around the minimap. It only turns up on
+  characters who know Comprehend Scroll, and it can be switched off.
 - **A log of what each scroll gives.** Every decipher is written down: which
   scroll went, what came out and how many. `/comp log` shows it by tier (the
   scrolls that need 1, 15, 50 or 175), with how often each reward drops out of
@@ -66,6 +69,7 @@ client; only the explanations are translated.
 | `/comp` | Show or hide the button, remembered per character |
 | `/comp options` | Open the options window (also the gear on the button) |
 | `/comp lock` / `/comp reset` | Fix the button in place, or put it back |
+| `/comp minimap` | Show or hide the minimap button |
 | `/comp gamepad` | Gamepad mode: a macro that follows the next scroll |
 | `/comp macro` | Make that macro if missing and put it on your cursor |
 | `/comp log` | Open the log: what each scroll gave, by tier, and every blue |

@@ -153,6 +153,12 @@ local function Setup(opts)
     GetLocale = function() return opts.locale or "enUS" end
     DEFAULT_CHAT_FRAME = { AddMessage = function(_, m) printed[#printed + 1] = m end }
     UIParent = NewFrame()
+    Minimap = NewFrame()
+    Minimap.width = 140
+    function Minimap:GetCenter() return 500, 500 end
+    function Minimap:GetEffectiveScale() return 1 end
+    GetCursorPosition = function() return 500, 600 end
+    ComprehensionForeverMinimapa = nil
     GameTooltip, ItemRefTooltip = NewFrame(), NewFrame()
     GameTooltip.shown = false
     CreateFrame = function(_, name, _, template)
@@ -344,6 +350,7 @@ local function Login(saved, opts)
         ns = ns,
         button = button,
         options = ComprehensionForeverOpciones,
+        minimap = ComprehensionForeverMinimapa,
         Fire = Fire,
         Slash = function(msg) SlashCmdList.COMPREHENSIONFOREVER(msg) end,
         -- Descifrar como en el juego: Entender pergamino (1296017) es instantáneo y arranca otro
@@ -565,6 +572,49 @@ ui.Fire("PLAYER_REGEN_ENABLED")
 expect("al salir se oculta", ui.button:IsShown(), false)
 expect("y queda sin orden", ui.Order(), "")
 expect("nada bloqueado", #blocked, 0)
+
+print("-- botón del minimapa")
+ui = Login(nil, { skill = 20, bags = Copy(BAGS) })
+local function MiniClick(mouse) ui.minimap.scripts.OnClick(ui.minimap, mouse) end
+expect("un mago lo ve", ui.minimap:IsShown(), true)
+MiniClick("LeftButton")
+expect("clic izquierdo oculta el botón", ui.button:IsShown(), false)
+expect("el del minimapa sigue", ui.minimap:IsShown(), true)
+MiniClick("LeftButton")
+expect("otro clic lo muestra", ui.button:IsShown(), true)
+expect("y vuelve a apuntar", ui.Order(), "/cast Comprehend Scroll\n/use 0 2")
+MiniClick("RightButton")
+expect("clic derecho abre las opciones", ui.options:IsShown(), true)
+expect("sin tocar el botón", ui.button:IsShown(), true)
+MiniClick("RightButton")
+expect("otro las cierra", ui.options:IsShown(), false)
+ui.minimap.scripts.OnEnter(ui.minimap)
+expect("la ventanita lo explica", Has(GameTooltip.lines, "Right click: options"), true)
+ui.minimap.scripts.OnDragStart(ui.minimap)
+ui.minimap.scripts.OnUpdate(ui.minimap)
+ui.minimap.scripts.OnDragStop(ui.minimap)
+expect("se arrastra alrededor", ComprehensionForeverDB.minimapaAngulo, 90)
+expect("al soltar deja de seguir al ratón", ui.minimap.scripts.OnUpdate, nil)
+state.combat = true
+MiniClick("LeftButton")
+expect("en combate no hay nada bloqueado", #blocked, 0)
+expect("y el botón espera", ui.button:IsShown(), true)
+state.combat = false
+ui.Fire("PLAYER_REGEN_ENABLED")
+expect("al salir se oculta", ui.button:IsShown(), false)
+ui.Slash("minimap")
+expect("/comp minimap lo quita", ui.minimap:IsShown(), false)
+ui = Login(Saved(), { skill = 20, bags = Copy(BAGS) })
+expect("sigue quitado tras /reload", ui.minimap:IsShown(), false)
+expect("y recuerda su sitio", ComprehensionForeverDB.minimapaAngulo, 90)
+ui.Slash("options")
+ui.options.checks[5].scripts.OnClick(ui.options.checks[5])
+expect("la casilla lo devuelve", ui.minimap:IsShown(), true)
+ui = Login(nil, { class = "WARRIOR", knows = false })
+expect("sin el hechizo no sale", ui.minimap:IsShown(), false)
+state.knows = true
+ui.Fire("SPELLS_CHANGED")
+expect("al aprenderlo aparece", ui.minimap:IsShown(), true)
 
 print("-- modo mando")
 macros, cursor = {}, nil

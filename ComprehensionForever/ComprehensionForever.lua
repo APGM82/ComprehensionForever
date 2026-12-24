@@ -18,8 +18,10 @@ local DEFAULTS = {
     relPoint = "CENTER",
     x        = 200,
     y        = -90,     -- debajo del de Disenchant Forever, que sale en 200, 0
+    minimapaAngulo = 175,   -- los de Alters y Commerce Forever van en 225 y 200
     -- hidden: true/false si el jugador eligió ocultarlo o mostrarlo; sin elegir (nil)
     -- se ve solo si el personaje sabe Entender pergamino. No va aquí: el nil es un valor.
+    -- minimapa: lo mismo, para el botón del minimapa.
 }
 
 local db
@@ -574,6 +576,113 @@ local function HookMacroFrame()
     end)
 end
 
+-- ----------------------------------------------------- botón del minimapa
+-- Como el de Alters Forever. No es seguro: en combate también se puede tocar.
+
+local minimapButton
+local ToggleOptions
+
+-- lo que eligió el jugador; si no eligió, solo si el personaje sabe Entender pergamino
+local function WantMinimap()
+    if db.minimapa ~= nil then return db.minimapa end
+    return KnowsComprehend()
+end
+
+local function PlaceMinimap()
+    local angle = math.rad(db.minimapaAngulo)
+    local x, y = math.cos(angle), math.sin(angle)
+    if GetMinimapShape and GetMinimapShape() == "SQUARE" then
+        local reach = math.max(math.abs(x), math.abs(y))
+        x, y = x / reach, y / reach
+    end
+    local radius = Minimap:GetWidth() / 2 + 5
+    minimapButton:ClearAllPoints()
+    minimapButton:SetPoint("CENTER", Minimap, "CENTER", x * radius, y * radius)
+end
+
+local function UpdateMinimap()
+    if not minimapButton then return end
+    if WantMinimap() then
+        PlaceMinimap()
+        minimapButton:Show()
+    else
+        minimapButton:Hide()
+    end
+end
+
+local function SetMinimap(show)
+    db.minimapa = show and true or false
+    UpdateMinimap()
+end
+
+local function FollowCursor()
+    local mx, my = Minimap:GetCenter()
+    local px, py = GetCursorPosition()
+    local scale = Minimap:GetEffectiveScale()
+    db.minimapaAngulo = math.deg(math.atan2(py / scale - my, px / scale - mx)) % 360
+    PlaceMinimap()
+end
+
+-- muestra u oculta el botón de descifrar, y lo dice
+local function ToggleButton()
+    -- sobre lo elegido, no sobre lo que se ve: en combate puede ir por detrás
+    local show = not WantShown()
+    if SetShownByChoice(show) then
+        Say(show and "button shown." or "button hidden. |cffffd100/comp|r brings it back.")
+    end
+    RefreshOptions()
+end
+
+local function BuildMinimap()
+    if minimapButton or not Minimap then return end
+    minimapButton = CreateFrame("Button", "ComprehensionForeverMinimapa", Minimap)
+    minimapButton:SetSize(31, 31)
+    minimapButton:SetFrameStrata("MEDIUM")
+    minimapButton:SetFrameLevel(8)
+    minimapButton:RegisterForClicks("LeftButtonUp", "RightButtonUp")
+    minimapButton:RegisterForDrag("LeftButton")
+    minimapButton:SetHighlightTexture("Interface\\Minimap\\UI-Minimap-ZoomButton-Highlight")
+
+    local background = minimapButton:CreateTexture(nil, "BACKGROUND")
+    background:SetTexture("Interface\\Minimap\\UI-Minimap-Background")
+    background:SetSize(20, 20)
+    background:SetPoint("TOPLEFT", 7, -5)
+
+    local image = minimapButton:CreateTexture(nil, "ARTWORK")
+    image:SetTexture(SpellIcon())
+    image:SetSize(17, 17)
+    image:SetPoint("TOPLEFT", 7, -6)
+    image:SetTexCoord(0.05, 0.95, 0.05, 0.95)
+
+    local border = minimapButton:CreateTexture(nil, "OVERLAY")
+    border:SetTexture("Interface\\Minimap\\MiniMap-TrackingBorder")
+    border:SetSize(53, 53)
+    border:SetPoint("TOPLEFT")
+
+    minimapButton:SetScript("OnClick", function(_, mouse)
+        if mouse == "RightButton" then ToggleOptions() else ToggleButton() end
+    end)
+    minimapButton:SetScript("OnDragStart", function(self)
+        self:SetScript("OnUpdate", FollowCursor)
+        GameTooltip:Hide()
+    end)
+    minimapButton:SetScript("OnDragStop", function(self)
+        self:SetScript("OnUpdate", nil)
+    end)
+    minimapButton:SetScript("OnEnter", function(self)
+        GameTooltip:SetOwner(self, "ANCHOR_LEFT")
+        GameTooltip:AddLine("Comprehension Forever")
+        if skillRank then GameTooltip:AddLine(SkillLine(), 1, 0.82, 0) end
+        GameTooltip:AddLine(L["Click: show or hide the button"], 1, 1, 1)
+        GameTooltip:AddLine(L["Right click: options"], 1, 1, 1)
+        GameTooltip:AddLine(L["Drag: move it around the minimap"], 0.8, 0.8, 0.8)
+        GameTooltip:Show()
+    end)
+    minimapButton:SetScript("OnLeave", function() GameTooltip:Hide() end)
+
+    UpdateMinimap()
+end
+
 -- ------------------------------------------------------ ventana de opciones
 -- Marcos y texturas a pelo. Una plantilla de Blizzard que no exista tumba
 -- el addon entero al cargar, así que mejor no depender de ninguna.
@@ -637,7 +746,7 @@ end
 
 local function BuildOptions()
     options = CreateFrame("Frame", "ComprehensionForeverOpciones", UIParent)
-    options:SetSize(330, 248)
+    options:SetSize(330, 274)
     options:SetPoint("CENTER", UIParent, "CENTER", 0, 0)
     options:SetFrameStrata("DIALOG")
     options:SetClampedToScreen(true)
@@ -691,28 +800,31 @@ local function BuildOptions()
     end)
     tryButton:SetPoint("TOPRIGHT", -16, -120)
 
+    local minimapCheck = MakeCheck(options, "Minimap button", WantMinimap, SetMinimap)
+    minimapCheck:SetPoint("TOPLEFT", 16, -148)
+
     local resetButton = MakeButton(options, 120, "Reset position", ResetPosition)
-    resetButton:SetPoint("TOPLEFT", 16, -152)
+    resetButton:SetPoint("TOPLEFT", 16, -178)
 
     local diagButton = MakeButton(options, 150, "Diagnosis to chat", function()
         PrintState()
     end)
-    diagButton:SetPoint("TOPLEFT", 146, -152)
+    diagButton:SetPoint("TOPLEFT", 146, -178)
 
     -- estado
     local statusTitle = S.Header(options:CreateFontString(nil, "OVERLAY", "GameFontNormal"), 16)
-    statusTitle:SetPoint("TOPLEFT", 16, -186)
+    statusTitle:SetPoint("TOPLEFT", 16, -212)
     statusTitle:SetText(SkillName())
 
     local skill = options:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
-    skill:SetPoint("TOPLEFT", 16, -208)
+    skill:SetPoint("TOPLEFT", 16, -234)
     skill:SetTextColor(unpack(S.colors.text))
 
     local status = options:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
-    status:SetPoint("TOPLEFT", 16, -224)
+    status:SetPoint("TOPLEFT", 16, -250)
     status:SetTextColor(unpack(S.colors.dim))
 
-    options.checks = { showCheck, gamepadCheck, lockCheck, alarmCheck }
+    options.checks = { showCheck, gamepadCheck, lockCheck, alarmCheck, minimapCheck }
     options.macro = macroButton
     options.skill = skill
     options.status = status
@@ -741,7 +853,7 @@ function RefreshOptions()
     options.status:SetText(text)
 end
 
-local function ToggleOptions()
+function ToggleOptions()
     if not options then return end
     if options:IsShown() then
         options:Hide()
@@ -954,12 +1066,7 @@ local function HandleSlash(msg)
 
     -- órdenes solo en inglés; se traduce la explicación, no la palabra
     if cmd == "" then
-        -- sobre lo elegido, no sobre lo que se ve: en combate puede ir por detrás
-        local show = not WantShown()
-        if SetShownByChoice(show) then
-            Say(show and "button shown." or "button hidden. |cffffd100/comp|r brings it back.")
-        end
-        RefreshOptions()
+        ToggleButton()
 
     elseif cmd == "options" or cmd == "config" then
         ToggleOptions()
@@ -978,6 +1085,11 @@ local function HandleSlash(msg)
     elseif cmd == "gamepad" then
         SetGamepad(not db.mando)
 
+    elseif cmd == "minimap" then
+        SetMinimap(not WantMinimap())
+        Say(db.minimapa and "minimap button shown." or "minimap button hidden. |cffffd100/comp minimap|r brings it back.")
+        RefreshOptions()
+
     elseif cmd == "macro" then
         MakeMacro()
 
@@ -992,6 +1104,7 @@ local function HandleSlash(msg)
         Say("  |cffffd100/comp options|r - open the options window")
         Say("  |cffffd100/comp|r - show or hide the button")
         Say("  |cffffd100/comp lock|r / |cffffd100reset|r - fix and reposition the button")
+        Say("  |cffffd100/comp minimap|r - show or hide the minimap button")
         Say("  |cffffd100/comp gamepad|r - gamepad mode: a macro that follows the next scroll")
         Say("  |cffffd100/comp macro|r - make that macro and put it on your cursor")
         Say("  |cffffd100/comp log|r - what each scroll gave you, by tier")
@@ -1024,6 +1137,7 @@ loader:SetScript("OnEvent", function(self, event, name)
         UpdateSkill()
         Build()
         BuildOptions()
+        BuildMinimap()
         ApplyPosition()
         ApplyVisibility()
         Refresh()
@@ -1034,6 +1148,7 @@ loader:SetScript("OnEvent", function(self, event, name)
             C_Timer.After(5, function()
                 UpdateSkill()
                 ApplyVisibility()
+                UpdateMinimap()
                 Refresh()
                 NoticeHidden()
             end)
@@ -1063,6 +1178,7 @@ loader:SetScript("OnEvent", function(self, event, name)
         if not db or not button then return end
         -- aprender Entender pergamino: si el jugador no eligió, el botón aparece solo
         if db.hidden == nil then ApplyVisibility() end
+        if db.minimapa == nil then UpdateMinimap() end
         ScheduleSkill(1)
 
     elseif event == "CHAT_MSG_SKILL" then
