@@ -10,7 +10,7 @@
 ## Notes-deDE: Eine Schaltfläche, die immer auf die nächste unübersetzte Schriftrolle zeigt, die dein Verständnis lesen kann: ein Klick pro Schriftrolle, ohne Suchen und ohne Zielen.
 ## Notes-frFR: Un bouton qui vise toujours le prochain parchemin non traduit que votre Compréhension peut lire : un clic par parchemin, sans chercher ni viser.
 ## Notes-itIT: Un pulsante che punta sempre alla prossima pergamena non tradotta che la tua Comprensione può leggere: un clic per pergamena, senza cercare né mirare.
-## Notes-ptBR: Um botão que sempre aponta para o próximo pergaminho não traduzido que sua Compreensão consegue ler: um clique por pergaminho, sem procurar nem mirar.
+## Notes-ptBR: Um botão que aponta sempre para o próximo pergaminho não traduzido que a tua Compreensão consegue ler: um clique por pergaminho, sem procurar nem apontar.
 ## Notes-ruRU: Кнопка, которая всегда указывает на следующий непереведённый свиток, который может прочесть ваше Понимание: один щелчок на свиток, без поиска и наведения.
 ## Notes-koKR: 이해 기술로 읽을 수 있는 다음 미번역 두루마리를 항상 가리키는 버튼입니다. 두루마리마다 클릭 한 번이면 되며, 찾거나 조준할 필요가 없습니다.
 ## Notes-zhCN: 一个始终指向你的理解技能可以阅读的下一张未翻译卷轴的按钮：每张卷轴只需点击一次，无需翻找，也无需瞄准。

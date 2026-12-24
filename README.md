@@ -102,8 +102,10 @@ time, your level and your Comprehension, so the totals can be split by day.
 
 ## Languages
 
-English and Spanish (Spain and Mexico). Any other client falls back to
-English. Translations live in `Locales.lua`, one block per language.
+English, Spanish (Spain and Mexico), German, French, Italian, Portuguese
+(European), Russian, Korean, and Simplified and Traditional Chinese.
+Translations live in `Locales.lua`, one block per language; anything missing
+there shows in English.
 
 ## Installation
 

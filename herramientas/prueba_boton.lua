@@ -485,6 +485,36 @@ expect("habilidad por su nombre en español", ui.Skill(), "Comprensión 20/300")
 ui.Slash("nada")
 expect("ayuda traducida", Said("abre la ventana de opciones"), true)
 
+print("-- los demás idiomas")
+do
+    local ns = {}
+    assert(loadfile("ComprehensionForever/Locales.lua"))("ComprehensionForever", ns)
+    -- los huecos y los colores, en orden: string.format falla si no casan
+    local function Marks(text)
+        local list = {}
+        for mark in text:gsub("|c%x%x%x%x%x%x%x%x", "%%c"):gmatch("%%[dsc]") do list[#list + 1] = mark end
+        return table.concat(list)
+    end
+    for _, locale in ipairs({ "deDE", "frFR", "itIT", "ptBR", "ruRU", "koKR", "zhCN", "zhTW" }) do
+        local bad = {}
+        for key in pairs(ns.L.esES) do
+            local text = ns.L[locale][key]
+            if not text and not key:find("#1$") then bad[#bad + 1] = "falta " .. key end
+            if text and Marks(text) ~= Marks(key) then bad[#bad + 1] = "huecos " .. key end
+        end
+        for key in pairs(ns.L[locale]) do
+            if not ns.L.esES[key] then bad[#bad + 1] = "sobra " .. key end
+        end
+        expect(locale .. " completo", table.concat(bad, "; "), "")
+        ui = Login(nil, { locale = locale, skill = 20, bags = Copy(BAGS) })
+        ui.Slash("options")
+        ui.Slash("log")
+        ui.Slash("nada")
+        expect(locale .. " ayuda traducida", Said(ns.L[locale]["commands:"]), true)
+        expect(locale .. " en las opciones", ui.options.strings[#ui.options.strings].text:find("2", 1, true) ~= nil, true)
+    end
+end
+
 print("-- personajes que no son magos")
 ui = Login(nil, { class = "WARRIOR", knows = false })
 expect("oculto", ui.button:IsShown(), false)
